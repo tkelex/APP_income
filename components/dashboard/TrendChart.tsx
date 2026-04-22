@@ -2,7 +2,6 @@
 
 import { GlassCard } from "@/components/ui/GlassCard";
 import { monthlyTrend } from "@/lib/mock-data";
-import { useMemo } from "react";
 
 /**
  * Paired-bar (income/expense) chart with overlaid balance line.
@@ -23,34 +22,29 @@ export function TrendChart() {
   const maxY = 20000;
   const scaleY = (top - bottom) / maxY; // negative
 
-  const { bars, linePath, dots } = useMemo(() => {
-    const bars = data.map((d, i) => {
-      const cx = baseX + i * step;
-      return {
-        key: d.month,
-        incX: cx - 10,
-        incY: bottom + d.income * scaleY,
-        incH: -d.income * scaleY,
-        expX: cx + 1,
-        expY: bottom + d.expense * scaleY,
-        expH: -d.expense * scaleY,
-      };
-    });
+  const bars = data.map((d, i) => {
+    const cx = baseX + i * step;
+    return {
+      key: d.month,
+      incX: cx - 10,
+      incY: bottom + d.income * scaleY,
+      incH: -d.income * scaleY,
+      expX: cx + 1,
+      expY: bottom + d.expense * scaleY,
+      expH: -d.expense * scaleY,
+    };
+  });
 
-    const dots = data.map((d, i) => {
-      const cx = baseX + i * step;
-      const balance = d.income - d.expense;
-      // Map balance [0..15000] → [bottom..top]
-      const y = bottom + balance * ((top - bottom) / 15000);
-      return { key: d.month, cx, cy: y, last: i === data.length - 1 };
-    });
+  const dots = data.map((d, i) => {
+    const cx = baseX + i * step;
+    const balance = d.income - d.expense;
+    const y = bottom + balance * ((top - bottom) / 15000);
+    return { key: d.month, cx, cy: y, last: i === data.length - 1 };
+  });
 
-    const linePath = dots
-      .map((p, i) => `${i === 0 ? "M" : "L"}${p.cx} ${p.cy}`)
-      .join(" ");
-
-    return { bars, linePath, dots };
-  }, [data, step]);
+  const linePath = dots
+    .map((p, i) => `${i === 0 ? "M" : "L"}${p.cx} ${p.cy}`)
+    .join(" ");
 
   const last = data[data.length - 1];
 

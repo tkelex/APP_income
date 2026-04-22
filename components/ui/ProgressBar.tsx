@@ -1,4 +1,6 @@
-type Tone = "emerald" | "rose" | "indigo" | "amber" | "blue" | "teal" | "slate";
+import type { ColorToken } from "@/lib/types";
+
+type Tone = ColorToken;
 
 interface ProgressBarProps {
   value: number; // 0-100
@@ -16,6 +18,7 @@ const gradients: Record<Tone, string> = {
   blue: "from-blue-400 to-blue-500",
   teal: "from-teal-400 to-cyan-400",
   slate: "from-slate-400 to-slate-500",
+  purple: "from-purple-400 to-fuchsia-400",
 };
 
 export function ProgressBar({

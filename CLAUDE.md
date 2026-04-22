@@ -4,36 +4,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository shape
 
-- The actual app source lives in `app_income/`.
-- The repository root is currently a container folder; most work should happen under `app_income/`.
-- This is a UI skeleton for a personal finance dashboard, not a complete initialized Next.js application. The checked-in files are meant to be copied into a fresh Next.js 14 app.
+- The repository root is now a runnable Next.js application.
+- Main source directories:
+  - `app/`
+  - `components/`
+  - `lib/`
+- Supporting root files include `package.json`, `tsconfig.json`, `tailwind.config.ts`, `postcss.config.js`, and `.eslintrc.json`.
 
 ## Development commands
 
-Run commands from `app_income/` unless you first add a package manifest at the repository root.
-
-### Initialize a runnable app shell
-
-This repo does not include a `package.json`. To run it locally, create a fresh Next.js app and copy these files into it:
-
-```bash
-npx create-next-app@latest flow --ts --tailwind --app --eslint --src-dir=false --import-alias "@/*"
-cd flow
-npm install lucide-react
-```
-
-Then copy this repo's `app/`, `components/`, `lib/`, and `tailwind.config.ts` into that app.
-
-### Expected commands after initialization
+Run all commands from the repository root.
 
 ```bash
 npm install
 npm run dev
 npm run build
 npm run lint
+npm run start
 ```
 
-There are no tests configured in the checked-in files. If tests are added in the host app later, inspect that app's `package.json` for the canonical commands.
+There are currently no tests configured in this repository.
 
 ## Architecture overview
 
@@ -97,13 +87,7 @@ Most view components are purely compositional, but `AppShell` and `AddTransactio
 - `components/dashboard/TrendChart.tsx` renders paired income/expense bars plus a balance line from `monthlyTrend`.
 - `components/dashboard/CategoryDonut.tsx` renders donut segments from `categoryBreakdown`.
 
-If modifying charts, preserve the current no-dependency approach unless the host app explicitly adopts a chart library.
-
-## Known constraints
-
-- This repository snapshot is missing the Next.js package manifest and lockfile, so Claude should not assume `npm run dev` or `npm run lint` will work here without initialization.
-- `README.md` describes this codebase as a starter skeleton and is the authoritative source for the intended integration path.
-- The README's recommended evolution path is to replace `lib/mock-data.ts` with real data access, add selector-style derivations, use React Server Components for reads, and use Server Actions for writes.
+If modifying charts, preserve the current no-dependency approach unless the project explicitly adopts a chart library.
 
 ## Working guidance for future edits
 
